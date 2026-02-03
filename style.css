@@ -1,0 +1,174 @@
+/* ===== Body & Card Setup ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758f, #ffb3c6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+    background: #fff;
+    padding: 35px;
+    width: 360px;
+    text-align: center;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: floatIn 1s ease;
+}
+
+@keyframes floatIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Headings & Text ===== */
+h1 {
+    color: #e63946;
+}
+
+.name {
+    color: #ff006e;
+    font-weight: bold;
+}
+
+.intro {
+    font-size: 15px;
+    margin: 20px 0;
+}
+
+.question {
+    font-size: 18px;
+    font-weight: bold;
+    color: #c1121f;
+}
+
+#response {
+    margin-top: 25px;
+    font-size: 16px;
+    color: #6a040f;
+}
+
+/* ===== Buttons Styling ===== */
+.buttons {
+    display: flex;               /* side by side */
+    justify-content: center;     /* center horizontally */
+    gap: 20px;                   /* space between buttons */
+    margin-top: 25px;
+}
+
+.buttons button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: #ffd6e0;
+    color: #333;
+}
+
+/* ===== Flower Animation ===== */
+#flowerContainer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.flower {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatUp 5s linear forwards;
+    opacity: 0.9;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0.7); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+}
+
+/* ===== Question & Thank You Cards ===== */
+#questionCard, #thankYouCard, #loveCard {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px 35px;
+    width: 320px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255, 105, 135, 0.7);
+    animation: fadeIn 1.5s ease;
+    z-index: 20;
+}
+
+#questionCard h2, #thankYouCard h2 {
+    color: #e63946;
+    margin-bottom: 15px;
+}
+
+#questionCard input, 
+#questionCard textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    resize: none;
+}
+
+#questionCard button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -40%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.card, #questionCard, #thankYouCard {
+    width: 90%;
+    max-width: 360px;
+}
+
+.intro {
+    font-size: 1rem;
+}
+
+.question {
+    font-size: 1.2rem;
+}
+
+.buttons button {
+    padding: 12px 20px; /* slightly bigger tap area */
+}
